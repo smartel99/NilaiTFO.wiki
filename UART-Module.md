@@ -1,4 +1,4 @@
-The UART Module is rather simple in it's usage, yet offers a very complete API for diverse utilities.
+The UART Module is rather simple in it's usage, yet offers a very complete API for diverse use cases.
 
 ## Initialization
 
