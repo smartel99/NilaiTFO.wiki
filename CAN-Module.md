@@ -240,6 +240,7 @@ CAN1_MODULE->ClearCallback(CAN::Irq::ErrorStatus);
 ### Transmitting a Frame
 To transmit a frame using the CAN module, use the `TransmitFrame` method. This method takes as parameters the address as a `uint32_t` and optionally a `std::vector<uint8_t>`. If one is provided, a maximum of 8 bytes of data will be sent.
 The CAN module automatically detects Standard/Extended ID as well as Remote/Data frames, so no need to configure anything beforehand.
+In the case where you want the ID to be treated as an Extended ID no matter what it is, simply use the `forceExtended` parameter.
 
 ```cpp
 // Send a remote frame with a standard ID.
@@ -253,6 +254,9 @@ CAN1_MODULE->TransmitFrame(0x12345678);
 
 // Send a data frame with an extended ID.
 CAN1_MODULE->TransmitFrame(0x12345678, { 0, 1, 2, 3, 4, 5, 6, 7});
+
+// Send a remote frame with an extended ID.
+CAN1_MODULE->TransmitFrame(0x55, {}, false);
 ```
 
 ### Receiving a Frame
