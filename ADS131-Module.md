@@ -2,7 +2,35 @@
 - [Limitations](#limitations)
 - [Initialization](#initialization)
 - [Configuration](#configuration)
+    - [Pins](#adspins-pins)
+    - [Sample Rate](#adssamplerate-samplerate)
+    - [Hamming](#adshamming-hamming)
+    - [Word Size](#adswordsize-wordsize)
+    - [SPI Mode](#adsspimode-spimode)
+    - [Threshold](#adsthreshold-threshold)
+    - [High-Z Delay](#adsdelay-highzdelay)
+    - [Done Delay](#adsdelay-donedelay)
+    - [Clock Source](#adsclocksource-clocksource)
+    - [Resolution](#adsresolution-resolution)
+    - [Input Clock Division](#adsclockdivision-clockindivision)
+    - [Modulator Clock Division](#adsclockdivision-modulatorclockdivision)
+    - [Oversampling](#adsoversampling-oversampling)
+    - [Channel Enable](#adsenable-enable)
+    - [Channel 1 Gain](#adsdigitalgain-ch1digitalgain)
+    - [Channel 2 Gain](#adsdigitalgain-ch2digitalgain)
+    - [Channel 3 Gain](#adsdigitalgain-ch3digitalgain)
+    - [Channel 4 Gain](#adsdigitalgain-ch4digitalgain)
+    - [Enable Internal Reference](#adsinternalreferenceenable-internalreferenceenable)
+    - [Enable Negative Charge Pump](#adsnegativechargepumpenable-negativechargepumpenable)
+    - [Internal Reference Voltage](#adsreferencevoltage-referencevoltage)
+    - [Enable Watchdog](#adswatchdogenable-watchdogenable)
+    - [CRC Mode](#adscrcmode-crcmode)
+    - [Frame Mode](#adsframemode-framemode)
+    - [Enable CRC](#adscrcenable-crcenable)
+    - [Configuring](#configuring)
 - [Usage](#usage)
+    - [Interrupt-Driven Refreshing](#interrupt-driven-refreshing)
+    - [Polling Mode](#polling-mode)
 
 ## Limitations
 In it's currently state, the `Ads131Module` imposes a few limitation, mostly defined by the hardware configuration of the chip.
@@ -270,4 +298,86 @@ Can be:
 - `Enable`
 - `Disable`
 
+### Configuring
+Once you have your `ADS::Config` structure all ready, use the `Configure` method of `AdsModule`, which takes a reference to a `ADS::Config` object, and an optional Boolean flag that can be set to force the configuration of the ADS131 device.
+
+```cpp
+void MyApplication::InitializeModules()
+{
+    // Instantiate the AdsModule.
+    AddModule(new AdsModule(SPI1_MODULE, "ads"));
+    
+    // Use the default values of Config.
+    ADS::Config adsConfig = ADS::Config();    
+    
+    // Set the Chip Select pin used by the ADS.
+    adsConfig.pins.chipSelect.port = ADS131_CS_GPIO_Port;
+    adsConfig.pins.chipSelect.pin = ADS131_CS_Pin;
+
+    // Set the Data Ready pin used by the ADS.
+    adsConfig.pins.dataReady.port = VOLT_DRDY_GPIO_Port;
+    adsConfig.pins.dataReady.pin = VOLT_DRDY_Pin;
+
+    // Set the Done pin used by the ADS.
+    adsConfig.pins.done.port = VOLT_DONE_GPIO_Port;
+    adsConfig.pins.done.pin = VOLT_DONE_Pin;
+
+    // Set the Reset pin used by the ADS.
+    adsConfig.pins.reset.port = VOLT_RST_GPIO_Port;
+    adsConfig.pins.reset.pin = VOLT_RST_Pin;
+        
+    // Send the configuration to the ADS.
+    ADS_MODULE->Configure(adsConfig, true);
+
+    // Make sure that it was successfully configured.
+    CEP_ASSERT(ADS_MODULE->IsActive() == true, "ADS Module not active!");
+}
+```
+
 ## Usage
+The utilization of the `AdsModule` once it is configure is pretty straight-forward. However, a simple twist needs to be done in order to use it well.
+The `GetChannelX` methods don't actually go read a channel on the ADS but instead return a cached value. In order to refresh these cached values, you must use the `RefreshValues` method, either during an interrupt caused by the DRDY signal, or in polling mode.
+
+### Interrupt-Driven Refresh
+
+*This example uses the `EXTI9_5` interrupt vector, but literally any interrupt can be used.*
+
+*stm32f4xx_it.c*
+```cpp
+// Declare the forwarding function here.
+void Ads_RefreshValues(void);
+
+// The interrupt that we should do the refresh in:
+void EXTI9_5_IRQHandler(void)
+{
+  // Call the forwarding function.
+  Ads_RefreshValues();
+
+  // Let the HAL do what it has to do with the IRQ.
+  HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_5);
+}
+```
+
+*someOtherFile.cpp*
+```cpp
+// Define the function that was declared in stm32f4xx_it.c:
+// It is defined as extern "C" to allow it to be called from a file compiled in C.
+extern "C" void Ads_RefreshValues(void)
+{
+  ADS_MODULE->RefreshValues();
+}
+```
+
+### Polling Mode
+To make the program block and wait for a frame to be ready from the ADS131, simply specify a timeout when calling the `RefreshValues` method. It also returns the full frame, so you can directly work from those results, without having to call `GetChannelX`.
+
+```cpp
+void SomeFunction()
+{
+  // Wait up to 100ms for the ADS131 to send a frame of data.
+  AdsPacket frame = ADS_MODULE->RefreshValues(100);
+
+  // Do some operation on channel 1.
+  float ch1 = frame.channel1;
+}
+```
