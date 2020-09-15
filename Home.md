@@ -16,7 +16,7 @@ Welcome to the NilaiTFO wiki!
 
 ### Interfaces
 - [ADS131 Analog-Digital Converter](https://github.com/cep20/Tornatech-shared/wiki/ADS131-Module)
-- [PCA9506 I2C I/O Extender](https://github.com/cep20/Tornatech-shared/wiki/PCA9506-Module)
+- [PCA9505 I2C I/O Extender](https://github.com/cep20/Tornatech-shared/wiki/PCA9506-Module)
 - [MAX14778 Dual 4:1 Analog Multiplexer](https://github.com/cep20/Tornatech-shared/wiki/MAX14778-Module)
 
 
