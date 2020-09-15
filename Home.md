@@ -6,7 +6,7 @@ Welcome to the NilaiTFO wiki!
 ### Core
 - [Application](https://github.com/cep20/Tornatech-shared/wiki/Application)
 - [Module](https://github.com/cep20/Tornatech-shared/wiki/Module)
-- [Pin](https://github.com/cep20/Tornatech-shard/wiki/Pin)
+- [Pin](https://github.com/cep20/Tornatech-shared/wiki/Pin)
 
 ### Drivers
 - [UART](https://github.com/cep20/Tornatech-shared/wiki/UART-Module)
