@@ -27,6 +27,7 @@ void MyApplication::InitializeModules()
 
   AddModule(new AdsModule(spiModule, "ads"));
 }
+```
 
 ## Configuration
 To configure the `AdsModule`, you need to use the `ADS::Config` structure, which contains the following members:
@@ -122,47 +123,151 @@ Can be:
 
 ### `ADS::ClockDivision clockInDivision`
 Defaults to `ADS::ClockDivision::Div2`.
+Divider applied to FCLKIN to obtain FICLK.
+Can be:
+- `Div2`: FICLK = FCLKIN / 2
+- `Div4`: FICLK = FCLKIN / 4
+- `Div6`: FICLK = FCLKIN / 6
+- `Div8`: FICLK = FCLKIN / 8
+- `Div10`: FICLK = FCLKIN / 10
+- `Div12`: FICLK = FCLKIN / 12
+- `Div14`: FICLK = FCLKIN / 14
 
 ### `ADS::ClockDivision modulatorClockDivision`
 Defaults to `ADS::ClockDivision::Div2`.
+Divider applied to FICLK to create the modulator clock, MODCLK.
+Can be:
+- `Div2`: FICLK = FCLKIN / 2
+- `Div4`: FICLK = FCLKIN / 4
+- `Div6`: FICLK = FCLKIN / 6
+- `Div8`: FICLK = FCLKIN / 8
+- `Div10`: FICLK = FCLKIN / 10
+- `Div12`: FICLK = FCLKIN / 12
+- `Div14`: FICLK = FCLKIN / 14
 
 ### `ADS::Oversampling oversampling`
 Defaults to `ADS::Oversampling::Ovr4096`.
+The oversampling ratio is the ratio between the modulator frequency and the output data rate.
+Can be:
+- `Ovr32`: FDATA = FMOD / 32
+- `Ovr48`: FDATA = FMOD / 48
+- `Ovr64`: FDATA = FMOD / 64
+- `Ovr96`: FDATA = FMOD / 96
+- `Ovr128`: FDATA = FMOD / 128
+- `Ovr192`: FDATA = FMOD / 192
+- `Ovr200`: FDATA = FMOD / 200
+- `Ovr256`: FDATA = FMOD / 256
+- `Ovr384`: FDATA = FMOD / 384
+- `Ovr400`: FDATA = FMOD / 400
+- `Ovr512`: FDATA = FMOD / 512
+- `Ovr768`: FDATA = FMOD / 768
+- `Ovr800`: FDATA = FMOD / 800
+- `Ovr1024`: FDATA = FMOD / 1024
+- `Ovr2048`: FDATA = FMOD / 2048
+- `Ovr4096`: FDATA = FMOD / 4096
 
 ### `ADS::Enable enable`
 Defaults to `ADS::Enable::Enable`.
+Use this member to enable or disable the four analog input channels.
+Can be:
+- `Enable`: Enable all four channels
+- `Disable`: Disable all four channels
 
 ### `ADS::DigitalGain ch1DigitalGain`
 Defaults to `ADS::DigitalGain::Gain1`.
+Controls the digital gain that is applied to the input channel 1.
+**Note**: The current implementation of the interface always assumes a gain of 1 when converting the value received to volts.
+Can be:
+- `Gain1`: Gain of 1x
+- `Gain2`: Gain of 2x
+- `Gain4`: Gain of 4x
+- `Gain8`: Gain of 8x
+- `Gain16`: Gain of 16x
 
 ### `ADS::DigitalGain ch2DigitalGain`
 Defaults to `ADS::DigitalGain::Gain1`.
+Controls the digital gain that is applied to the input channel 2.
+**Note**: The current implementation of the interface always assumes a gain of 1 when converting the value received to volts.
+Can be:
+- `Gain1`: Gain of 1x
+- `Gain2`: Gain of 2x
+- `Gain4`: Gain of 4x
+- `Gain8`: Gain of 8x
+- `Gain16`: Gain of 16x
 
 ### `ADS::DigitalGain ch3DigitalGain`
 Defaults to `ADS::DigitalGain::Gain1`.
+Controls the digital gain that is applied to the input channel 3.
+**Note**: The current implementation of the interface always assumes a gain of 1 when converting the value received to volts.
+Can be:
+- `Gain1`: Gain of 1x
+- `Gain2`: Gain of 2x
+- `Gain4`: Gain of 4x
+- `Gain8`: Gain of 8x
+- `Gain16`: Gain of 16x
 
 ### `ADS::DigitalGain ch4DigitalGain`
 Defaults to `ADS::DigitalGain::Gain1`.
+Controls the digital gain that is applied to the input channel 4.
+**Note**: The current implementation of the interface always assumes a gain of 1 when converting the value received to volts.
+Can be:
+- `Gain1`: Gain of 1x
+- `Gain2`: Gain of 2x
+- `Gain4`: Gain of 4x
+- `Gain8`: Gain of 8x
+- `Gain16`: Gain of 16x
 
 ### `ADS::InternalReferenceEnable internalReferenceEnable`
 Defaults to `ADS::InternalReferenceEnable::Enable`.
+Select between using the internal reference of the ADS131 or the external reference on the REFP/REFN pins.
+Can be:
+- `Enable`: Use the internal reference
+- `Disable`: Use the external reference
 
 ### `ADS::NegativeChargePumpEnable negativeChargePumpEnable`
 Defaults to `ADS::NegativeChargePumpEnable::Disable`.
+Enable an internal negative charge pump. This allows absolute input signals to go down to -1.5V when powered from a single 3.3V supply.
+**Note**: The current implementation of this interface always assumes that the negative charge pump is disabled.
+Can be:
+- `Enable`: Use the negative charge pump
+- `Disable`: Don't use the negative charge pump
 
 ### `ADS::ReferenceVoltage referenceVoltage`
 Defaults to `ADS::ReferenceVoltage::Ref2V442`.
+Select the voltage of the internal reference of the ADS131, if it being used.
+**Note**: The current implementation of this interface always assumes that the reference voltage is 2.442V.
+Can be:
+- `Ref2V442`: Reference voltage is 2.442V
+- `Ref4V`: Reference voltage is 4V
 
 ### `ADS::WatchdogEnable watchdogEnable`
 Defaults to `ADS::WatchdogEnable::Disable`.
+The ADS131 offers an integrated watchdog timer to protect the device from entering any unresponsive state.
+When enabled, the timer resets with each data frame when the CS signal transitions from high to low. If a timer reset does not take place and the watchdog timer expires after 500ms, the device assumes that an unresponsive state has occurred and enters the power-up state.
+Can be:
+- `Enable`
+- `Disable`
 
 ### `ADS::CrcMode crcMode`
 Defaults to `ADS::CrcMode::All`.
+Determine which words of the frame are used when computing the CRC.
+Can be:
+- `All`: All words of the frame are used
+- `DeviceWord`: Only the command word and the device words are used
 
 ### `ADS::FrameMode frameMode`
 Defaults to `ADS::FrameMode::Dynamic`.
+Set the number of device words per frame. In fixed-frame mode, there are always six device words for each data frame. In dynamic-frame mode, the number of device words per data frame is dependent on if the ADCs are enabled and if CRC data integrity is enabled.
+**Note**: The current implementation always assumes that the ADS131 is in Fixed-frame mode.
+Can be:
+- `Fixed`
+- `Dynamic`
 
 ### `ADS::CrcEnable crcEnable`
 Defaults to `ADS::CrcEnable::Disable`.
+Toggles the usage of the Cyclic Redundancy Check used by the ADS.
+Can be:
+- `Enable`
+- `Disable`
 
 ## Usage
