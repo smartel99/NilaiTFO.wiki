@@ -61,6 +61,16 @@ void MyApplication::InitializeModules()
 }
 ```
 
+To simplify access to this new instance, you can create a macro that will get that instance in the application:
+```cpp
+#define IOEXT1_MODULE    static_cast<Pca9505Module*>(MyApplication::GetModule("ioext1"))
+```
+
+This macro allows you to use the module like this:
+```cpp
+IOEXT1_MODULE->WritePin(PCA9505::Ports::p0, PCA9505::Pins::p3, true);
+```
+
 ## Configuration
 The PCA9505 I/O extender offers great versatility when it comes to configuration. Each of the 40 available GPIOs can be configured individually. This is initially done during the instantiation of a `Pca9505Module`, but can also be done dynamically accomplished at run-time using the `ConfigurePin` and `ConfigurePort` methods.
 
