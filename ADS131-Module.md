@@ -57,6 +57,16 @@ void MyApplication::InitializeModules()
 }
 ```
 
+To simplify access to this new instance, you can create a macro that will get that instance in the application:
+```cpp
+#define ADS_MODULE    static_cast<AdsModule*>(MyApplication::GetModule("ads"))
+```
+
+This macro allows you to use the module like this:
+```cpp
+float ch1 = ADS_MODULE->GetChannel1();
+```
+
 ## Configuration
 To configure the `AdsModule`, you need to use the `ADS::Config` structure, which contains the following members:
 ### `ADS::Pins pins`
