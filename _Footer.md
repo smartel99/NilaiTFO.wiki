@@ -1,1 +1,1 @@
-CEP STM32 API - Copyright 2020 Conception Électronique Privé
+RtD STM32 API - Copyright 2020 Samuel Martel
