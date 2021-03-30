@@ -1,7 +1,8 @@
 Welcome to the NilaiTFO wiki!
 
 ## Content
-[C++ Concepts](https://github.com/smartel99/NilaiTFO/wiki/Cpp-Concepts)
+- [C++ Concepts](https://github.com/smartel99/NilaiTFO/wiki/Cpp-Concepts)
+- [Binding an interrupt to a module](https://github.com/smartel99/NilaiTFO/wiki/Binding-an-interrupt-to-a-module)
 
 ### Core
 - [Application](https://github.com/smartel99/NilaiTFO/wiki/Application)
