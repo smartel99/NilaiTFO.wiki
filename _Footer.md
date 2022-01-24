@@ -1,1 +1,1 @@
-RtD STM32 API - Copyright 2021 Samuel Martel
+RtD STM32 API - Copyright 2022 Samuel Martel
